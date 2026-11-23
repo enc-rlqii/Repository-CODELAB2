@@ -1,7 +1,7 @@
 # Repository-CODELAB2
 ## Python Tkinter Exercises
 
-Three small GUI programs written in Python with Tkinter. No extra packages are needed.
+Three small GUI programs written in Python with Tkinter.
 
 ### How to run
 
@@ -11,7 +11,7 @@ Three small GUI programs written in Python with Tkinter. No extra packages are n
 
 ### 01-MathsQuiz.py - Arithmetic Quiz
 
-- Choose a difficulty: easy (1 digit), moderate (2 digits) or advanced (4 digits)
+- Choose a "difficulty": easy (1 digit), moderate (2 digits) or advanced (4 digits)
 - 10 random `+` or `-` questions, with two attempts per question
 - Scoring: 10 points for a correct first try, 5 for a correct second try
 - The final score gives a rank: A+ (over 90), A, B, C, D or F
@@ -42,7 +42,7 @@ Three small GUI programs written in Python with Tkinter. No extra packages are n
 - Grades: A is 70% or more, B 60-69, C 50-59, D 40-49, F under 40
 - The class summary shows the number of students and the average percentage
 - The marks are stored inside the program, so no text file is needed
-- Add, delete and update changes last only while the program is open
+- Add, delete and update changes last only while the program is opened
 
 ### Tkinter concepts used
 
