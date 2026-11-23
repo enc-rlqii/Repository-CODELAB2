@@ -4,19 +4,26 @@ from tkinter import messagebox, simpledialog
 # ---------- 1. The data ----------
 # Each student is a list: number, name, coursework 1, coursework 2, coursework 3, exam
 # For example s[0] is the number, s[1] is the name and s[5] is the exam mark.
-# The marks are typed in here, so no text file is needed.
-students = [
-    [1345, "John Curry", 8, 15, 7, 45],
-    [2345, "Sam Sturtivant", 14, 15, 14, 77],
-    [9876, "Lee Scott", 17, 11, 16, 99],
-    [3724, "Matt Thompson", 19, 11, 15, 81],
-    [1212, "Ron Herrema", 14, 17, 18, 66],
-    [8439, "Jake Hobbs", 10, 11, 10, 43],
-    [2344, "Jo Hyde", 6, 15, 10, 55],
-    [9384, "Gareth Southgate", 5, 6, 8, 33],
-    [8327, "Alan Shearer", 20, 20, 20, 100],
-    [2983, "Les Ferdinand", 15, 17, 18, 92],
-]
+# The marks are read from studentMarks.txt when the program starts.
+# Line 1 of the file is the number of students, then each line is: number,name,cw1,cw2,cw3,exam
+FILENAME = "studentMarks.txt"         # run the program from the folder that contains this file
+students = []
+fileFound = True
+skipped = 0                           # counts damaged lines that could not be read
+try:
+    file = open(FILENAME, encoding="utf-8")
+    file.readline()                   # skip line 1 (the count), the list itself knows how many there are
+    for line in file:
+        if line.strip() == "":
+            continue                  # ignore blank lines
+        parts = line.strip().split(",")
+        try:
+            students.append([int(parts[0]), parts[1].strip(), int(parts[2]), int(parts[3]), int(parts[4]), int(parts[5])])
+        except (ValueError, IndexError):
+            skipped = skipped + 1     # a damaged line is skipped and reported later
+    file.close()
+except FileNotFoundError:
+    fileFound = False
 
 # The name of each mark and the highest value it can have (used when adding or updating)
 labels = ["Coursework 1", "Coursework 2", "Coursework 3", "Exam mark"]
@@ -82,6 +89,18 @@ def table(list1):
         text = text + (str(s[5]) + "/100").ljust(10)
         text = text + (str(percent(s)) + "%").ljust(11) + grade(s) + "\n"
     return text
+
+
+def saveStudents():
+    # writes the whole list back to the file, so add, delete and update are kept
+    try:
+        file = open(FILENAME, "w", encoding="utf-8")
+        file.write(str(len(students)) + "\n")          # line 1: how many students
+        for s in students:
+            file.write(str(s[0]) + "," + s[1] + "," + str(s[2]) + "," + str(s[3]) + "," + str(s[4]) + "," + str(s[5]) + "\n")
+        file.close()
+    except OSError:
+        messagebox.showerror("Save failed", "Could not save " + FILENAME + ".")
 
 
 def noStudents():
@@ -189,6 +208,9 @@ def addStudent():
     name = simpledialog.askstring("Add a student", "Student name:")
     if name is None or name.strip() == "":
         return
+    if "," in name:                       # a comma would break the file format
+        messagebox.showwarning("Invalid name", "Names cannot contain a comma.")
+        return
     record = [number, name.strip()]
     for i in range(4):                    # i goes 0, 1, 2, 3: one turn for each mark
         mark = simpledialog.askinteger("Add a student", labels[i] + " (0-" + str(tops[i]) + "):", minvalue=0, maxvalue=tops[i])
@@ -196,6 +218,7 @@ def addStudent():
             return
         record.append(mark)
     students.append(record)
+    saveStudents()
     show("STUDENT ADDED\n\n" + table([record]))
 
 
@@ -205,6 +228,7 @@ def deleteStudent():
     # askyesno gives True for Yes and False for No, so it only deletes when they say Yes
     if s is not None and messagebox.askyesno("Confirm", "Delete " + s[1] + " (" + str(s[0]) + ")?"):
         students.remove(s)
+        saveStudents()
         show("STUDENT DELETED\n\n" + s[1] + " (" + str(s[0]) + ") was removed.\n\n" + str(len(students)) + " students remain.")
 
 
@@ -219,17 +243,22 @@ def updateStudent():
     # s is the real list inside students, so changing s changes the student's record
     if choice == 1:
         name = simpledialog.askstring("Update", "New name:")
-        if name is not None and name.strip() != "":
+        if name is not None and "," in name:
+            messagebox.showwarning("Invalid name", "Names cannot contain a comma.")
+        elif name is not None and name.strip() != "":
             s[1] = name.strip()
+            saveStudents()
     elif choice == 2:
         number = simpledialog.askinteger("Update", "New student number (1000-9999):", minvalue=1000, maxvalue=9999)
         if number is not None and not numberTaken(number, s):
             s[0] = number
+            saveStudents()
     else:
         i = choice - 3                    # choices 3 to 6 become 0 to 3, to pick from labels and tops
         mark = simpledialog.askinteger("Update", "New " + labels[i] + " (0-" + str(tops[i]) + "):", minvalue=0, maxvalue=tops[i])
         if mark is not None:
             s[choice - 1] = mark          # choice 3 is position 2 in the list, 4 is 3, and so on
+            saveStudents()
     show("STUDENT RECORD\n\n" + table([s]))
 
 
@@ -261,5 +290,9 @@ output = Text(root, font=("Courier", 10), wrap="none", state="disabled", yscroll
 output.pack(side="left", fill="both", expand=True, pady=10)
 scroll.config(command=output.yview)       # joins the scroll bar and the box so each controls the other
 
-show("Welcome to the Student Manager.\n\nLoaded " + str(len(students)) + " student records.\nChanges are kept while the program is open.\n\nChoose an option from the menu on the left.")
+if not fileFound:
+    messagebox.showwarning("File not found", "Could not find " + FILENAME + ". Run the program from the folder that contains it.")
+elif skipped > 0:
+    messagebox.showwarning("Damaged lines", str(skipped) + " line(s) in " + FILENAME + " could not be read and were skipped.")
+show("Welcome to the Student Manager.\n\nLoaded " + str(len(students)) + " student records from " + FILENAME + ".\nChanges are saved to the file.\n\nChoose an option from the menu on the left.")
 root.mainloop()       # keeps the window open and waits for clicks
