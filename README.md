@@ -1,8 +1,5 @@
 # Repository-CODELAB2
 ## Python Tkinter Exercises
-
-Three small GUI programs written in Python with Tkinter.
-
 ### How to run
 
 - Install Python 3 (Tkinter comes with it on Windows and macOS)
