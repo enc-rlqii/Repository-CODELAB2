@@ -31,4 +31,4 @@ Exercise 1 needs no data file.
 
 ## Documentation
 
-`Code-Structure-and-Reference-Guide.docx` explains how each program is structured.
+`Development Paper explains how each program is structured.
