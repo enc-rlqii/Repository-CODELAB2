@@ -1,7 +1,7 @@
 from tkinter import *
 from tkinter import messagebox, simpledialog
 
-# ---------- 1. The data ----------
+# 1. The data 
 # Each student is a list: number, name, coursework 1, coursework 2, coursework 3, exam
 # For example s[0] is the number, s[1] is the name and s[5] is the exam mark.
 # The marks are read from studentMarks.txt when the program starts.
@@ -30,7 +30,7 @@ labels = ["Coursework 1", "Coursework 2", "Coursework 3", "Exam mark"]
 tops = [20, 20, 20, 100]
 
 
-# ---------- 2. Working things out ----------
+# 2. Working things out 
 def total(s):
     # adds the three coursework marks and the exam mark, so the answer is out of 160
     return s[2] + s[3] + s[4] + s[5]
@@ -59,7 +59,7 @@ def grade(s):
         return "F"
 
 
-# ---------- 3. Putting text on the screen ----------
+# 3. Putting text on the screen 
 def show(text):
     # the big box on the right is locked so the user cannot type in it
     # a locked box cannot be changed, so unlock it, swap the text, then lock it again
@@ -75,8 +75,7 @@ def table(list1):
     # find the longest name so every column lines up underneath its heading
     width = 0
     for s in list1:
-        if len(s[1]) > width:
-            width = len(s[1])
+        width = max(width, len(s[1]))
     width = width + 3                     # a little gap after the longest name
 
     # ljust(9) pads the text with spaces on the right until it is 9 characters wide
@@ -94,11 +93,12 @@ def table(list1):
 def saveStudents():
     # writes the whole list back to the file, so add, delete and update are kept
     try:
-        file = open(FILENAME, "w", encoding="utf-8")
-        file.write(str(len(students)) + "\n")          # line 1: how many students
-        for s in students:
-            file.write(str(s[0]) + "," + s[1] + "," + str(s[2]) + "," + str(s[3]) + "," + str(s[4]) + "," + str(s[5]) + "\n")
-        file.close()
+        with open(FILENAME, "w", encoding="utf-8") as file:
+            file.write(str(len(students)) + "\n")          # line 1: how many students
+            file.writelines(
+                str(s[0]) + "," + s[1] + "," + str(s[2]) + "," + str(s[3]) + "," + str(s[4]) + "," + str(s[5]) + "\n"
+                for s in students
+            )
     except OSError:
         messagebox.showerror("Save failed", "Could not save " + FILENAME + ".")
 
@@ -111,7 +111,7 @@ def noStudents():
     return False
 
 
-# ---------- 4. Finding and checking students ----------
+# 4. Finding and checking students 
 def findStudent(title):
     # asks for a number or a name and gives back that student's list (or None)
     answer = simpledialog.askstring(title, "Enter the student number or name:")
@@ -137,7 +137,7 @@ def numberTaken(number, ignore=None):
     return False
 
 
-# ---------- 5. The menu items ----------
+# 5. The menu items 
 def viewAll():
     # menu item 1
     if noStudents():
@@ -262,7 +262,7 @@ def updateStudent():
     show("STUDENT RECORD\n\n" + table([s]))
 
 
-# ---------- 6. The window ----------
+# 6. The window 
 root = Tk()
 root.title("Student Manager")
 root.geometry("950x480")
