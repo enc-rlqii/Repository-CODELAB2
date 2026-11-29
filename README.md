@@ -1,50 +1,34 @@
-# Repository-CODELAB2
-## Python Tkinter Exercises
-### How to run
+# Python Tkinter Exercises
 
-- Install Python 3 (Tkinter comes with it on Windows and macOS)
-- Open a terminal in the folder that holds the files
-- Run one program, for example: `python 01-MathsQuiz.py`
+Three small desktop programs built with Python and Tkinter.
 
-### 01-MathsQuiz.py - Arithmetic Quiz
+| File | Program |
+|------|---------|
+| `01-MathsQuiz.py` | Ten-question arithmetic quiz with three difficulty levels and a final rank |
+| `02-AlexaTellMeAJoke.py` | Joke teller that shows a setup, then reveals the punchline |
+| `03-StudentManager.py` | Student records manager: view, sort, add, delete and update |
 
-- Choose a "difficulty": easy (1 digit), moderate (2 digits) or advanced (4 digits)
-- 10 random `+` or `-` questions, with two attempts per question
-- Scoring: 10 points for a correct first try, 5 for a correct second try
-- The final score gives a rank: A+ (over 90), A, B, C, D or F
-- A replay prompt appears at the end
-- Main functions: `displayMenu`, `randomInt`, `decideOperation`, `displayProblem`, `isCorrect`, `displayResults`
+## Requirements
 
-### 02-AlexaTellMeAJoke.py - Joke Assistant
+Python 3 with Tkinter (included in the standard Windows and macOS installers).
 
-- Buttons: "Alexa tell me a Joke", "Show Punchline", "Next Joke" and "Quit"
-- Jokes are read from `randomJokes.txt`, one per line, written as `setup?punchline`
-- `randomJokes.txt` must be in the folder you run the program from
-- The file is read as UTF-8
-- If the file is missing, the window shows a message instead of a joke
-- The font is Comic Sans MS, and Tkinter uses a default font if it is not installed
+## Run
 
-### 03-StudentManager.py - Student Manager
+Run each program from the folder that contains its data file:
 
-- The menu has 8 options:
-  - 1: view all students
-  - 2: view one student
-  - 3: highest total
-  - 4: lowest total
-  - 5: sort
-  - 6: add
-  - 7: delete
-  - 8: update
-- Each record shows name, number, coursework total (out of 60), exam mark (out of 100), overall percentage (out of 160) and grade
-- Grades: A is 70% or more, B 60-69, C 50-59, D 40-49, F under 40
-- The class summary shows the number of students and the average percentage
-- The marks are stored inside the program, so no text file is needed
-- Add, delete and update changes last only while the program is opened
+```
+python 01-MathsQuiz.py
+python 02-AlexaTellMeAJoke.py
+python 03-StudentManager.py
+```
 
-### Tkinter concepts used
+## Data files
 
-- `Frame`, `Label`, `Button`, `Entry`, `Text` and `Scrollbar` widgets
-- `pack` layouts, and `pack_forget` to switch between screens
-- `messagebox` and `simpledialog` pop-up windows
-- `command=` callbacks and `bind("<Return>")`
-- A read-only `Text` box (state `NORMAL` while editing, `DISABLED` afterwards)
+- `randomJokes.txt` (Exercise 2): one joke per line, written as `setup?punchline`.
+- `studentMarks.txt` (Exercise 3): line 1 is the number of students, then one line per student as `number,name,cw1,cw2,cw3,exam`. Changes made in the program are saved back to this file.
+
+Exercise 1 needs no data file.
+
+## Documentation
+
+`Code-Structure-and-Reference-Guide.docx` explains how each program is structured.
